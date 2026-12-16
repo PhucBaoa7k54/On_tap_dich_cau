@@ -105,20 +105,28 @@
                         <label class="block text-xs font-bold text-slate-800 mb-2 flex items-center gap-1">
                             <span>1. Chọn phần dịch câu</span> <span class="text-rose-500 font-bold">*</span>
                         </label>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <label class="radio-card cursor-pointer">
                                 <input type="radio" name="translationDirection" value="vi2en" class="sr-only" checked>
-                                <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2">
+                                <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2 h-full">
                                     <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot shrink-0"></div>
-                                    <span class="text-xs font-bold text-slate-700">Tiếng Việt sang Tiếng Anh </span>
+                                    <span class="text-xs font-bold text-slate-700">Việt sang Anh (<span id="count-vi2en">0</span> câu)</span>
                                 </div>
                             </label>
 
                             <label class="radio-card cursor-pointer">
                                 <input type="radio" name="translationDirection" value="en2vi" class="sr-only">
-                                <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2">
+                                <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2 h-full">
                                     <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot shrink-0"></div>
-                                    <span class="text-xs font-bold text-slate-700">Tiếng Anh sang Tiếng Việt </span>
+                                    <span class="text-xs font-bold text-slate-700">Anh sang Việt (<span id="count-en2vi">0</span> câu)</span>
+                                </div>
+                            </label>
+
+                            <label class="radio-card cursor-pointer">
+                                <input type="radio" name="translationDirection" value="both" class="sr-only">
+                                <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2 h-full">
+                                    <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot shrink-0"></div>
+                                    <span class="text-xs font-bold text-slate-700">Cả 2 (<span id="count-both">0</span> câu)</span>
                                 </div>
                             </label>
                         </div>
@@ -153,19 +161,43 @@
                                     <span class="text-xs font-bold text-slate-700">15 Câu</span>
                                 </div>
                             </label>
+
+                            <label class="radio-card cursor-pointer">
+                                <input type="radio" name="numExamQuestions" value="20" class="sr-only">
+                                <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2">
+                                    <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot"></div>
+                                    <span class="text-xs font-bold text-slate-700">20 Câu</span>
+                                </div>
+                            </label>
+
+                            <label class="radio-card cursor-pointer">
+                                <input type="radio" name="numExamQuestions" value="30" class="sr-only">
+                                <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2">
+                                    <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot"></div>
+                                    <span class="text-xs font-bold text-slate-700">30 Câu</span>
+                                </div>
+                            </label>
+
+                            <label class="radio-card cursor-pointer">
+                                <input type="radio" name="numExamQuestions" value="all" class="sr-only">
+                                <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2">
+                                    <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot"></div>
+                                    <span class="text-xs font-bold text-slate-700">Toàn bộ</span>
+                                </div>
+                            </label>
                         </div>
                     </div>
 
-                    <!-- 2. Thời gian làm bài tổng thể -->
+                    <!-- 3. Thời gian làm bài tổng thể -->
                     <div>
                         <label class="block text-xs font-bold text-slate-800 mb-2 flex items-center gap-1">
                             <span>3. Chọn thời gian làm bài tổng thể</span> <span class="text-rose-500 font-bold">*</span>
                         </label>
-                        <div class="grid grid-cols-3 gap-3">
+                        <div class="grid grid-cols-3 sm:grid-cols-5 gap-3">
                             <label class="radio-card cursor-pointer">
                                 <input type="radio" name="totalExamTime" value="20" class="sr-only" checked>
                                 <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2">
-                                    <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot"></div>
+                                    <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot shrink-0"></div>
                                     <span class="text-xs font-bold text-slate-700">20 Phút</span>
                                 </div>
                             </label>
@@ -173,7 +205,7 @@
                             <label class="radio-card cursor-pointer">
                                 <input type="radio" name="totalExamTime" value="30" class="sr-only">
                                 <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2">
-                                    <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot"></div>
+                                    <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot shrink-0"></div>
                                     <span class="text-xs font-bold text-slate-700">30 Phút</span>
                                 </div>
                             </label>
@@ -181,8 +213,24 @@
                             <label class="radio-card cursor-pointer">
                                 <input type="radio" name="totalExamTime" value="40" class="sr-only">
                                 <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2">
-                                    <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot"></div>
+                                    <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot shrink-0"></div>
                                     <span class="text-xs font-bold text-slate-700">40 Phút</span>
+                                </div>
+                            </label>
+
+                            <label class="radio-card cursor-pointer">
+                                <input type="radio" name="totalExamTime" value="60" class="sr-only">
+                                <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2">
+                                    <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot shrink-0"></div>
+                                    <span class="text-xs font-bold text-slate-700">60 Phút</span>
+                                </div>
+                            </label>
+
+                            <label class="radio-card cursor-pointer">
+                                <input type="radio" name="totalExamTime" value="90" class="sr-only">
+                                <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2">
+                                    <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot shrink-0"></div>
+                                    <span class="text-xs font-bold text-slate-700">90 Phút</span>
                                 </div>
                             </label>
                         </div>
@@ -556,6 +604,7 @@
             document.getElementById('bankBadge').innerText = `${totalCount} câu (${viToEnBank.length} V-A | ${enToViBank.length} A-V)`;
             document.getElementById('count-vi2en').innerText = viToEnBank.length;
             document.getElementById('count-en2vi').innerText = enToViBank.length;
+            document.getElementById('count-both').innerText = totalCount;
             checkSavedProgress();
         };
 
@@ -599,6 +648,12 @@
             }
         }
 
+        function getDirectionSubtitle(dir) {
+            if (dir === 'vi2en') return 'Phần: Dịch câu Tiếng Việt sang Tiếng Anh';
+            if (dir === 'en2vi') return 'Phần: Dịch câu Tiếng Anh sang Tiếng Việt';
+            return 'Phần: Cả 2 (Dịch Việt - Anh & Anh - Việt)';
+        }
+
         function resumeSavedExam() {
             const saved = localStorage.getItem('TRANSLATION_QUIZ_PROGRESS');
             if (!saved) return;
@@ -622,7 +677,7 @@
                 document.getElementById('result-screen').classList.add('hidden');
                 document.getElementById('quiz-screen').classList.remove('hidden');
 
-                document.getElementById('exam-direction-subtitle').innerText = examConfig.direction === 'vi2en' ? 'Phần: Dịch câu Tiếng Việt sang Tiếng Anh' : 'Phần: Dịch câu Tiếng Anh sang Tiếng Việt';
+                document.getElementById('exam-direction-subtitle').innerText = getDirectionSubtitle(examConfig.direction);
                 startTotalExamTimerCustom(totalExamSecondsLeft);
                 renderQuestion();
                 showToast("Đã khôi phục bài làm thành công!", "success");
@@ -675,11 +730,21 @@
 
             examConfig.direction = dirRadio.value;
             examConfig.totalExamTimeMinutes = parseInt(totalTimeRadio.value);
-            examConfig.numQuestions = parseInt(numQRadio.value);
 
-            const selectedBank = examConfig.direction === 'vi2en' ? viToEnBank : enToViBank;
+            let selectedBank;
+            if (examConfig.direction === 'vi2en') {
+                selectedBank = viToEnBank;
+            } else if (examConfig.direction === 'en2vi') {
+                selectedBank = enToViBank;
+            } else {
+                selectedBank = [...viToEnBank, ...enToViBank];
+            }
+
+            const targetCount = numQRadio.value === 'all' ? selectedBank.length : parseInt(numQRadio.value);
+            examConfig.numQuestions = targetCount;
+
             let shuffledBank = [...selectedBank].sort(() => Math.random() - 0.5);
-            quizBank = shuffledBank.slice(0, Math.min(examConfig.numQuestions, shuffledBank.length));
+            quizBank = shuffledBank.slice(0, Math.min(targetCount, shuffledBank.length));
 
             currentQuestionIndex = 0;
             score = 0;
@@ -693,7 +758,7 @@
             document.getElementById('result-screen').classList.add('hidden');
             document.getElementById('quiz-screen').classList.remove('hidden');
 
-            document.getElementById('exam-direction-subtitle').innerText = examConfig.direction === 'vi2en' ? 'Phần: Dịch câu Tiếng Việt sang Tiếng Anh' : 'Phần: Dịch câu Tiếng Anh sang Tiếng Việt';
+            document.getElementById('exam-direction-subtitle').innerText = getDirectionSubtitle(examConfig.direction);
             startTotalExamTimerCustom(examConfig.totalExamTimeMinutes * 60);
             renderQuestion();
             saveExamProgress();
