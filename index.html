@@ -100,10 +100,34 @@
 
                 <form id="configForm" onsubmit="event.preventDefault(); validateAndStartExam();" class="space-y-6">
                     
-                    <!-- 1. Chọn số câu hỏi làm bài -->
+                    <!-- 1. Chọn phần dịch câu -->
                     <div>
                         <label class="block text-xs font-bold text-slate-800 mb-2 flex items-center gap-1">
-                            <span>1. Chọn số lượng câu hỏi làm bài</span> <span class="text-rose-500 font-bold">*</span>
+                            <span>1. Chọn phần dịch câu</span> <span class="text-rose-500 font-bold">*</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="radio-card cursor-pointer">
+                                <input type="radio" name="translationDirection" value="vi2en" class="sr-only" checked>
+                                <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2">
+                                    <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot shrink-0"></div>
+                                    <span class="text-xs font-bold text-slate-700">1. Tiếng Việt sang Tiếng Anh (<span id="count-vi2en">0</span> câu)</span>
+                                </div>
+                            </label>
+
+                            <label class="radio-card cursor-pointer">
+                                <input type="radio" name="translationDirection" value="en2vi" class="sr-only">
+                                <div class="border-2 border-slate-200 rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2">
+                                    <div class="w-3.5 h-3.5 rounded-full border border-slate-300 radio-dot shrink-0"></div>
+                                    <span class="text-xs font-bold text-slate-700">2. Tiếng Anh sang Tiếng Việt (<span id="count-en2vi">0</span> câu)</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. Chọn số câu hỏi làm bài -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-800 mb-2 flex items-center gap-1">
+                            <span>2. Chọn số lượng câu hỏi làm bài</span> <span class="text-rose-500 font-bold">*</span>
                         </label>
                         <div class="grid grid-cols-3 gap-3">
                             <label class="radio-card cursor-pointer">
@@ -135,7 +159,7 @@
                     <!-- 2. Thời gian làm bài tổng thể -->
                     <div>
                         <label class="block text-xs font-bold text-slate-800 mb-2 flex items-center gap-1">
-                            <span>2. Chọn thời gian làm bài tổng thể</span> <span class="text-rose-500 font-bold">*</span>
+                            <span>3. Chọn thời gian làm bài tổng thể</span> <span class="text-rose-500 font-bold">*</span>
                         </label>
                         <div class="grid grid-cols-3 gap-3">
                             <label class="radio-card cursor-pointer">
@@ -182,6 +206,7 @@
             <div id="quiz-container">
                 <div class="quiz-header">
                     <h1 class="text-xl font-bold tracking-wide">BÀI THI DỊCH THUẬT TIẾNG ANH CHUYÊN NGÀNH</h1>
+                    <p id="exam-direction-subtitle" class="text-xs text-sky-200 mt-1 font-medium"></p>
                 </div>
 
                 <!-- Exam Screen -->
@@ -507,7 +532,12 @@
   }
         ];
 
+        // Phân loại ngân hàng câu hỏi thành 2 phần riêng biệt
+        const viToEnBank = questionBank.filter(item => item.type === 'typing' && item.q.startsWith('Dịch sang tiếng Anh'));
+        const enToViBank = questionBank.filter(item => item.type === 'typing' && item.q.startsWith('Dịch sang tiếng Việt'));
+
         let examConfig = {
+            direction: 'vi2en',
             numQuestions: 5,
             totalExamTimeMinutes: 20
         };
@@ -522,7 +552,10 @@
         let correctOptionIndex = 0;
 
         window.onload = () => {
-            document.getElementById('bankBadge').innerText = `${questionBank.filter(item => item.type === 'typing').length} câu`;
+            const totalCount = viToEnBank.length + enToViBank.length;
+            document.getElementById('bankBadge').innerText = `${totalCount} câu (${viToEnBank.length} V-A | ${enToViBank.length} A-V)`;
+            document.getElementById('count-vi2en').innerText = viToEnBank.length;
+            document.getElementById('count-en2vi').innerText = enToViBank.length;
             checkSavedProgress();
         };
 
@@ -589,6 +622,7 @@
                 document.getElementById('result-screen').classList.add('hidden');
                 document.getElementById('quiz-screen').classList.remove('hidden');
 
+                document.getElementById('exam-direction-subtitle').innerText = examConfig.direction === 'vi2en' ? 'Phần: Dịch câu Tiếng Việt sang Tiếng Anh' : 'Phần: Dịch câu Tiếng Anh sang Tiếng Việt';
                 startTotalExamTimerCustom(totalExamSecondsLeft);
                 renderQuestion();
                 showToast("Đã khôi phục bài làm thành công!", "success");
@@ -630,20 +664,21 @@
 
         function validateAndStartExam() {
             clearExamProgress();
+            const dirRadio = document.querySelector('input[name="translationDirection"]:checked');
             const numQRadio = document.querySelector('input[name="numExamQuestions"]:checked');
             const totalTimeRadio = document.querySelector('input[name="totalExamTime"]:checked');
 
-            if (!numQRadio || !totalTimeRadio) {
+            if (!dirRadio || !numQRadio || !totalTimeRadio) {
                 showToast("Vui lòng chọn đầy đủ các thông số bắt buộc (*)", "warning");
                 return;
             }
 
+            examConfig.direction = dirRadio.value;
             examConfig.totalExamTimeMinutes = parseInt(totalTimeRadio.value);
-
             examConfig.numQuestions = parseInt(numQRadio.value);
 
-            const translationBank = questionBank.filter(item => item.type === 'typing');
-            let shuffledBank = [...translationBank].sort(() => Math.random() - 0.5);
+            const selectedBank = examConfig.direction === 'vi2en' ? viToEnBank : enToViBank;
+            let shuffledBank = [...selectedBank].sort(() => Math.random() - 0.5);
             quizBank = shuffledBank.slice(0, Math.min(examConfig.numQuestions, shuffledBank.length));
 
             currentQuestionIndex = 0;
@@ -658,6 +693,7 @@
             document.getElementById('result-screen').classList.add('hidden');
             document.getElementById('quiz-screen').classList.remove('hidden');
 
+            document.getElementById('exam-direction-subtitle').innerText = examConfig.direction === 'vi2en' ? 'Phần: Dịch câu Tiếng Việt sang Tiếng Anh' : 'Phần: Dịch câu Tiếng Anh sang Tiếng Việt';
             startTotalExamTimerCustom(examConfig.totalExamTimeMinutes * 60);
             renderQuestion();
             saveExamProgress();
